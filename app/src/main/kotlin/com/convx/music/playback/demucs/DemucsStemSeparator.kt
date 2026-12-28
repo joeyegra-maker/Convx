@@ -22,9 +22,10 @@ object DemucsStemSeparator {
     fun cacheDir(context: Context): File =
         File(context.cacheDir, "demucs_stems").apply { mkdirs() }
 
-    fun isReady(context: Context): Boolean = false
+    fun isReady(context: Context): Boolean = DemucsModelDownloader.isDownloaded(context)
 
-    fun notReadyReason(context: Context): String = "model not downloaded"
+    fun notReadyReason(context: Context): String =
+        if (!DemucsModelDownloader.isDownloaded(context)) "model not downloaded" else "ready"
 
     fun thermalOrBatteryGuard(context: Context): String? {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
