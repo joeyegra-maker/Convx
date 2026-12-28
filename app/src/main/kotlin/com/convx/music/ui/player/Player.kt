@@ -195,6 +195,7 @@ import com.convx.music.constants.CompactPlayerInTabViewKey
 import com.convx.music.constants.CompactPlayerMaxWidth
 import com.convx.music.constants.HidePlayerThumbnailKey
 import com.convx.music.constants.HideVolumeBarKey
+import com.convx.music.constants.NowPlayingStyleKey
 import com.convx.music.constants.EnableGoogleCastKey
 import com.convx.music.constants.EnableLyricsThumbnailPlayPauseKey
 import com.convx.music.constants.KeepScreenOn
@@ -362,6 +363,8 @@ fun BottomSheetPlayer(
 
     // Both player styles use the same sheet and drag gestures.
     val (useAppleMusicPlayer) = rememberPreference(UseAppleMusicPlayerKey, defaultValue = true)
+    val (nowPlayingStyle) = rememberPreference(NowPlayingStyleKey, defaultValue = "APPLE")
+    val useSpotifyStyle = nowPlayingStyle == "SPOTIFY"
     val v2Look by rememberEnumPreference(com.convx.music.constants.PlayerLookKey, com.convx.music.constants.PlayerLook.SQUARED)
 
     // Shared between the background slot (BackgroundVideoView polls into it) and the
@@ -1587,6 +1590,14 @@ fun BottomSheetPlayer(
         },
     ) {
         if (useAppleMusicPlayer) {
+            if (useSpotifyStyle) {
+                SpotifyStyleNowPlaying(
+                    state = state,
+                    navController = navController,
+                    modifier = Modifier,
+                )
+                return@BottomSheet
+            }
             // Menus/popovers inside the player sample the player's own backdrop, not the
             // app root under the sheet (that showed the Home screen through the glass).
             androidx.compose.runtime.CompositionLocalProvider(
