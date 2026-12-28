@@ -30,6 +30,7 @@ import com.convx.music.constants.AutoDjMixingEnabledKey
 import com.convx.music.constants.AutoDownloadOnLikeKey
 import com.convx.music.constants.AutoSkipNextOnErrorKey
 import com.convx.music.constants.CrossfadeEnabledKey
+import com.convx.music.constants.NowPlayingStyleKey
 import com.convx.music.constants.EnableGoogleCastKey
 import com.convx.music.constants.KeepScreenOn
 import com.convx.music.constants.PauseOnMute
@@ -59,6 +60,10 @@ fun PlayerSettings(
     val (crossfadeEnabled) = rememberPreference(
         CrossfadeEnabledKey,
         defaultValue = false
+    )
+    val (nowPlayingStyle, onNowPlayingStyleChange) = rememberPreference(
+        NowPlayingStyleKey,
+        defaultValue = "APPLE"
     )
     val (autoDjMixingEnabled) = rememberPreference(
         AutoDjMixingEnabledKey,
@@ -218,6 +223,18 @@ fun PlayerSettings(
                                 )
                             },
                             onClick = { navController.navigate("settings/song_transitions") }
+                        ))
+                        add(IosSettingsItem(
+                            icon = painterResource(R.drawable.convx_notification),
+                            title = { Text("Now Playing style") },
+                            description = { Text(if (nowPlayingStyle == "SPOTIFY") "Spotify" else "Apple") },
+                            trailingContent = {
+                                Switch(
+                                    checked = nowPlayingStyle == "SPOTIFY",
+                                    onCheckedChange = { onNowPlayingStyleChange(if (it) "SPOTIFY" else "APPLE") }
+                                )
+                            },
+                            onClick = { onNowPlayingStyleChange(if (nowPlayingStyle == "SPOTIFY") "APPLE" else "SPOTIFY") }
                         ))
                         // Only show Cast setting in GMS builds (not in F-Droid/FOSS)
                         if (BuildConfig.CAST_AVAILABLE) {

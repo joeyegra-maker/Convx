@@ -271,6 +271,7 @@ val AskBeforeReplacingQueueKey = booleanPreferencesKey("askBeforeReplacingQueue"
 val CrossfadeEnabledKey = booleanPreferencesKey("crossfadeEnabled")
 val CrossfadeDurationKey = floatPreferencesKey("crossfadeDuration")
 val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
+val NowPlayingStyleKey = stringPreferencesKey("nowPlayingStyle")
 
 val MaxImageCacheSizeKey = intPreferencesKey("maxImageCacheSize")
 val MaxSongCacheSizeKey = intPreferencesKey("maxSongCacheSize")
