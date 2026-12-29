@@ -1990,6 +1990,14 @@ private fun V2SeekSection(
             animate = isTrackDragged || isTrackPressed,
         )
     }
+    val crossfadeMs by playerConnection.crossfadeDurationMs.collectAsStateWithLifecycle()
+    if (crossfadeMs > 0L) {
+        Text(
+            text = "Mixing",
+            color = ink,
+            modifier = Modifier.padding(top = 2.dp),
+        )
+    }
 }
 
 /** Shown at the top of the player while this device is in a listening party; tapping opens it. */
